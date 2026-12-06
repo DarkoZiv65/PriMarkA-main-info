@@ -72,7 +72,7 @@ export default function AboutPage() {
             centered
             eyebrow="TEAM::PARTNERS"
             title="PriMarkA Partners"
-            subtitle="A multi-disciplinary powerhouse combining capital market enterprise architecture, fund structuring and systematic risk governance, industrial OT/IoT collateral telemetry, and on-device edge AI hardware acceleration."
+            subtitle="A multi-disciplinary powerhouse combining capital market enterprise architecture, governance, risk management, and on-device edge AI hardware acceleration."
           />
           <div className="mt-12 grid gap-6 lg:grid-cols-2">
             {[
@@ -89,20 +89,6 @@ export default function AboutPage() {
                 domain: "Edge AI Acceleration & Computer Vision",
                 expertise: "Dual Ph.D. EE, computational vision, edge hardware quantization, and spatial/autonomous AI algorithms (Google, Qualcomm).",
                 focus: "On-device and sovereign AI acceleration, spatial perception models, and automated asset inspection engines. Research, Innovation and IP protection.",
-              },
-              {
-                name: "Hasni Guettaf",
-                titles: "COO, CTO, CISO",
-                domain: "Industrial AI and IoT, Information and Operation Technologies, Quantum & Cyber Resilience",
-                expertise: "AI, Quantum encryption, Smart Manufacturing / IIoT (CESMII & 4.0 Solutions), Unified Namespace (UNS), edge OT/IT convergence, and IEC 62443 industrial cybersecurity.",
-                focus: "Real-time asset monitoring, physical collateral telemetry, Industrial IoT data pipeline, Platform architecture, Technology innovation, deployment and support.",
-              },
-              {
-                name: "Guy-François Yebele-Nkumu",
-                titles: "CMO, COS, CGRO",
-                domain: "Fund Structuring & Systematic Risk, Business Development",
-                expertise: "Alternative asset management, Multi-asset systematic trading, Cross-border M&A, Regulatory governance and compliance.",
-                focus: "Fund structuring, prime brokerage integration, and institutional risk/compliance frameworks, marketing, talent scouting.",
               },
             ].map((p) => (
               <Panel key={p.name} label={`PARTNER::${p.name.replace(/^Dr\.\s*/, "").split(" ")[0].toUpperCase()}`} bodyClassName="p-8">
