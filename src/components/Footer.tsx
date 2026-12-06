@@ -20,12 +20,12 @@ export default function Footer() {
               Modules
             </h4>
             <ul className="mt-4 space-y-2 text-sm text-institutional-silver/60">
-              <li><Link to="/" className="transition hover:text-velocity-teal">OVR · Overview</Link></li>
-              <li><Link to="/institutions" className="transition hover:text-velocity-teal">INS · Institutions</Link></li>
-              <li><Link to="/platform" className="transition hover:text-velocity-teal">PLT · Platform</Link></li>
-              <li><Link to="/services" className="transition hover:text-velocity-teal">SVC · Services</Link></li>
-              <li><Link to="/story" className="transition hover:text-velocity-teal">STR · Story</Link></li>
-              <li><Link to="/about" className="transition hover:text-velocity-teal">ABT · About</Link></li>
+              <li><Link to="/" className="transition hover:text-velocity-teal">Overview</Link></li>
+              <li><Link to="/institutions" className="transition hover:text-velocity-teal">Institutions</Link></li>
+              <li><Link to="/platform" className="transition hover:text-velocity-teal">Platform</Link></li>
+              <li><Link to="/services" className="transition hover:text-velocity-teal">Services</Link></li>
+              <li><Link to="/story" className="transition hover:text-velocity-teal">Story</Link></li>
+              <li><Link to="/about" className="transition hover:text-velocity-teal">About</Link></li>
             </ul>
           </nav>
 
@@ -39,7 +39,7 @@ export default function Footer() {
                   info@primarka.com
                 </a>
               </li>
-              <li><Link to="/contact" className="transition hover:text-velocity-teal">CNT · Connect</Link></li>
+              <li><Link to="/contact" className="transition hover:text-velocity-teal">Connect</Link></li>
             </ul>
           </section>
         </div>

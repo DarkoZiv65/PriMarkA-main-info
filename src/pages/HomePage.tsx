@@ -109,7 +109,7 @@ export default function HomePage() {
             Connect your organization to the universal OS for private capital.
           </p>
           <Link to="/institutions" className="btn-cockpit-ghost mt-8">
-            INS · Institutions →
+            Institutions →
           </Link>
         </div>
       </section>
