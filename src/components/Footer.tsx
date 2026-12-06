@@ -45,7 +45,7 @@ export default function Footer() {
         </div>
 
         <p className="trust-seal mt-12 border-t border-velocity-teal/10 pt-8">
-          PriMarkA Financial Group | The Universal OS for Private Capital | Institutional-Grade Infrastructure
+          PriMarkA | The Universal OS for Private Capital | Institutional-Grade Infrastructure
         </p>
 
         <div className="mt-4 text-center text-xs leading-relaxed text-institutional-silver/50">
@@ -54,7 +54,7 @@ export default function Footer() {
         </div>
 
         <div className="mt-6 flex flex-col items-center justify-between gap-4 font-mono text-[10px] uppercase tracking-wider text-institutional-silver/40 sm:flex-row">
-          <p>&copy; {new Date().getFullYear()} PriMarkA Financial Group Inc.</p>
+          <p>&copy; {new Date().getFullYear()} PriMarkA Inc.</p>
           <p className="flex items-center gap-2">
             <span className="signal-dot h-1.5 w-1.5 rounded-full bg-velocity-teal" />
             All systems operational

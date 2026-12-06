@@ -17,7 +17,7 @@ export default function AboutPage() {
       <section className="section-intelligence cockpit-section">
         <div className="mx-auto max-w-3xl px-6 lg:px-8">
           <p className="cockpit-body text-lg">
-            PriMarkA Financial Group Inc. is an intelligence-native technology platform —
+            PriMarkA Inc. is an intelligence-native technology platform —
             the universal operating system for private capital. We transform how private
             capital is serviced, distributed, and governed — helping asset managers, asset
             owners, asset servicers, and asset consumers/borrowers achieve greater speed,
