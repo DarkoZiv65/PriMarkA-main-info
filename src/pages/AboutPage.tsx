@@ -70,14 +70,15 @@ export default function AboutPage() {
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
           <SectionHeading
             centered
-            eyebrow="TEAM::PARTNERS"
-            title="PriMarkA Partners"
+            eyebrow="TEAM::LEADERSHIP"
+            title="PriMarkA Leadership"
             subtitle="A multi-disciplinary powerhouse combining capital market enterprise architecture, governance, risk management, and on-device edge AI hardware acceleration."
           />
           <div className="mt-12 grid gap-6 lg:grid-cols-2">
             {[
               {
                 name: "Darko Zivkovic",
+                label: "FOUNDER / OWNER::DARKO",
                 titles: "CEO, CIO, CPO",
                 domain: "Product and Service Leadership and Management, M&A, Business & Enterprise Architecture",
                 expertise: "Business & Enterprise architecture, Product and Service leadership, Operating model and M&A specialist for stock exchanges, regulatory bodies (LSEG, TMX, CSA, CIRO).",
@@ -85,13 +86,14 @@ export default function AboutPage() {
               },
               {
                 name: "Dr. Jianfeng (Jeff) Ren",
+                label: "ADVISOR::JIANFENG",
                 titles: "CRIO, Head of Engineering",
                 domain: "Edge AI Acceleration & Computer Vision",
                 expertise: "Dual Ph.D. EE, computational vision, edge hardware quantization, and spatial/autonomous AI algorithms (Google, Qualcomm).",
                 focus: "On-device and sovereign AI acceleration, spatial perception models, and automated asset inspection engines. Research, Innovation and IP protection.",
               },
             ].map((p) => (
-              <Panel key={p.name} label={`PARTNER::${p.name.replace(/^Dr\.\s*/, "").split(" ")[0].toUpperCase()}`} bodyClassName="p-8">
+              <Panel key={p.name} label={p.label} bodyClassName="p-8">
                 <h3 className="font-display text-lg font-semibold text-white">
                   {p.name}
                   <span className="text-cyan-400">, {p.titles}</span>
