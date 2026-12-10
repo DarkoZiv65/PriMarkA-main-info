@@ -102,4 +102,4 @@ export const OS_PLANNED_COUNT = osStatusLeaves().filter((l) => l.status === "Pla
 
 export const OS_MODULE_COUNT_LABEL = String(OS_MODULE_COUNT).padStart(2, "0");
 
-export const OS_TELEMETRY_SUB = `${OS_PILOT_COUNT} pilot · ${OS_PLANNED_COUNT} planned`;
+export const OS_TELEMETRY_SUB = `${OS_PILOT_COUNT} pilot · ${OS_PLANNED_COUNT} planned submodules`;
