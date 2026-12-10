@@ -34,7 +34,7 @@ const capabilities = [
     title: "End-to-end digitisation",
     description:
       "From onboarding and KYC through subscriptions, capital calls, distributions, and investor reporting — eliminating operational friction at every stage.",
-    status: "In Development" as const,
+    status: "Planned" as const,
   },
   {
     icon: <IconGlobe />,
@@ -49,7 +49,7 @@ const capabilities = [
     description:
       "Deploy AI associates that convert natural-language instructions into end-to-end workflow execution — freeing teams for high-impact decisions.",
     alert: true,
-    status: "In Development" as const,
+    status: "Planned" as const,
   },
   {
     icon: <IconChart />,
@@ -70,7 +70,7 @@ const capabilities = [
     title: "API-first integrations",
     description:
       "Connect effortlessly with existing tech stacks, ensuring real-time data synchronisation and eliminating manual re-entry.",
-    status: "In Development" as const,
+    status: "Planned" as const,
   },
   {
     icon: <IconShield />,

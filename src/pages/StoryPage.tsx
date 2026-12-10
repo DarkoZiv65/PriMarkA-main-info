@@ -38,9 +38,9 @@ const chapters = [
     list: [
       "Private Capital Funds: Streamlining the creation and scaling of fund structures.",
       "Private Capital Markets: Facilitating frictionless primary issuance and secondary trading.",
-      "Private Capital Services (PCS): Providing integrated digital depository, custody, and transfer agency utilities.",
+      "Private Capital Services (PCS / PriMarT): Onboarding & KYC, Compliance, Trust, Transfer, Depository and Payment Services.",
       "Private Capital Intelligence (PCI): Feeding real-time risk modeling, analytics, and business intelligence to the platform.",
-      "PriMarkA Technology Platform: The core, underlying API-first infrastructure layer.",
+      "PriMarkA Technology Platform (PCHub): The core, underlying API-first infrastructure layer.",
     ],
   },
   {
