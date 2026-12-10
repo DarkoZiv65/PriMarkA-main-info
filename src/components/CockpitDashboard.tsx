@@ -65,7 +65,9 @@ export default function CockpitDashboard() {
                       className={
                         rowStatus === "PILOT"
                           ? "text-amber-400"
-                          : "text-institutional-silver/60"
+                          : rowStatus === "IN DEVELOPMENT"
+                            ? "text-sky-400"
+                            : "text-institutional-silver/60"
                       }
                     >
                       {rowStatus}

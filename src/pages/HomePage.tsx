@@ -73,7 +73,9 @@ export default function HomePage() {
                     className={`font-mono text-[10px] uppercase tracking-wider ${
                       m.status === "Pilot"
                         ? "text-amber-400"
-                        : "text-institutional-silver/60"
+                        : m.status === "In Development"
+                          ? "text-sky-400"
+                          : "text-institutional-silver/60"
                     }`}
                   >
                     {m.status}
@@ -98,7 +100,9 @@ export default function HomePage() {
                           className={`shrink-0 font-mono text-[10px] uppercase tracking-wider ${
                             s.status === "Pilot"
                               ? "text-amber-400"
-                              : "text-institutional-silver/50"
+                              : s.status === "In Development"
+                                ? "text-sky-400"
+                                : "text-institutional-silver/50"
                           }`}
                         >
                           {s.status}

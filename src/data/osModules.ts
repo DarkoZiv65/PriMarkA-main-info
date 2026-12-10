@@ -1,4 +1,4 @@
-export type ModuleStatus = "Pilot" | "Planned";
+export type ModuleStatus = "Pilot" | "In Development" | "Planned";
 
 export type OsSubservice = {
   name: string;
@@ -11,7 +11,7 @@ export type OsModule = {
   /** Short label for Command View rows */
   shortName: string;
   subtitle: string;
-  /** Top-level module status — all Planned; Pilot lives only on Onboarding & KYC */
+  /** Top-level module status — PCHub In Development; Pilot only on Onboarding & KYC */
   status: ModuleStatus;
   /** Load bar for Command View (0–100) */
   load: number;
@@ -79,7 +79,7 @@ export const osModules: OsModule[] = [
     shortName: "PriMarkA Hub",
     subtitle:
       "PriMarkA Hub — resilient, high-speed, API-first, AI-powered, blockchain-enabled, quantum-secured Private Capital Technology Platform, data and infrastructure products and services",
-    status: "Planned",
+    status: "In Development",
     load: 15,
     subservices: [],
   },
@@ -98,8 +98,12 @@ export const OS_MODULE_COUNT = osModules.length;
 
 export const OS_PILOT_COUNT = osStatusLeaves().filter((l) => l.status === "Pilot").length;
 
+export const OS_IN_DEVELOPMENT_COUNT = osStatusLeaves().filter(
+  (l) => l.status === "In Development"
+).length;
+
 export const OS_PLANNED_COUNT = osStatusLeaves().filter((l) => l.status === "Planned").length;
 
 export const OS_MODULE_COUNT_LABEL = String(OS_MODULE_COUNT).padStart(2, "0");
 
-export const OS_TELEMETRY_SUB = `${OS_PILOT_COUNT} pilot · ${OS_PLANNED_COUNT} planned submodules`;
+export const OS_TELEMETRY_SUB = `${OS_PILOT_COUNT} pilot · ${OS_IN_DEVELOPMENT_COUNT} in development · ${OS_PLANNED_COUNT} planned submodules`;
