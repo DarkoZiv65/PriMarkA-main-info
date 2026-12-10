@@ -9,6 +9,7 @@ import {
   IconGlobe,
   IconShield,
 } from "../components/icons";
+import { osModules } from "../data/osModules";
 
 const horizontalServices = [
   {
@@ -56,36 +57,6 @@ const horizontalServices = [
       "Spatial vision for AR",
       "Innovation Lab and IP protection",
     ],
-  },
-];
-
-const flagshipProducts = [
-  {
-    code: "PCF",
-    title: "Private Capital Funds",
-    subtitle: "Fund Launch Navigator",
-  },
-  {
-    code: "PCM",
-    title: "Private Capital Markets",
-    subtitle:
-      "PriXA — where \"X\" depends on asset class (Cred for Credit, Eq for Equity, RE for Real Estate, Infr for Infrastructure, Nat for Natural Resources, Carb for Carbon Credits, Sec for Secondaries)",
-  },
-  {
-    code: "PCS",
-    title: "Private Capital Services",
-    subtitle: "PriMarT — Trust, Transfer, Depository and Payment Services",
-  },
-  {
-    code: "PCI",
-    title: "Private Capital Intelligence",
-    subtitle: "PriMarDI — Data and Intelligence",
-  },
-  {
-    code: "HUB",
-    title: "PriMarkA Tech Platform",
-    subtitle:
-      "PriMarkA Hub — resilient, high-speed, API-first, AI-powered, blockchain-enabled, quantum-secured Private Capital Technology Platform, data and infrastructure products and services",
   },
 ];
 
@@ -161,15 +132,50 @@ export default function ServicesPage() {
             subtitle="Our flagship portfolio delivers end-to-end private capital infrastructure."
           />
           <div className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-            {flagshipProducts.map((p) => (
+            {osModules.map((p) => (
               <Panel key={p.code} label={`${p.code}::MODULE`} bodyClassName="p-6">
-                <p className="font-mono text-xs uppercase tracking-wider text-velocity-teal">
-                  {p.code}
-                </p>
+                <div className="flex items-start justify-between gap-3">
+                  <p className="font-mono text-xs uppercase tracking-wider text-velocity-teal">
+                    {p.code}
+                  </p>
+                  <p
+                    className={`font-mono text-[10px] uppercase tracking-wider ${
+                      p.status === "Pilot"
+                        ? "text-amber-400"
+                        : "text-institutional-silver/60"
+                    }`}
+                  >
+                    {p.status}
+                  </p>
+                </div>
                 <h3 className="mt-2 font-display text-base font-semibold text-white">
                   {p.title}
                 </h3>
                 <p className="cockpit-body mt-3 text-sm">{p.subtitle}</p>
+                {p.subservices.length > 0 && (
+                  <ul className="mt-4 space-y-2 border-t border-velocity-teal/10 pt-4">
+                    {p.subservices.map((s) => (
+                      <li
+                        key={s.name}
+                        className="flex items-start justify-between gap-3 text-sm"
+                      >
+                        <span className="cockpit-body flex items-start gap-2">
+                          <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-velocity-teal/60" />
+                          {s.name}
+                        </span>
+                        <span
+                          className={`shrink-0 font-mono text-[10px] uppercase tracking-wider ${
+                            s.status === "Pilot"
+                              ? "text-amber-400"
+                              : "text-institutional-silver/50"
+                          }`}
+                        >
+                          {s.status}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </Panel>
             ))}
           </div>

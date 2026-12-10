@@ -1,9 +1,8 @@
-const modules = [
-  { id: "MOD-01", name: "Onboarding & KYC", status: "PILOT", load: 78 },
-  { id: "MOD-02", name: "Portfolio Intel", status: "PLANNED", load: 62 },
-  { id: "MOD-03", name: "Compliance Engine", status: "PLANNED", load: 45 },
-  { id: "MOD-04", name: "Settlement Rail", status: "PLANNED", load: 12 },
-];
+import {
+  OS_MODULE_COUNT_LABEL,
+  OS_TELEMETRY_SUB,
+  osModules,
+} from "../data/osModules";
 
 const bars = [40, 65, 55, 80, 72, 90, 68, 85, 78, 92, 88, 95];
 
@@ -22,7 +21,7 @@ export default function CockpitDashboard() {
         <ul className="grid grid-cols-2 gap-3">
           <Metric label="Private Capital" value="$14T+" sub="Global AUM addressable" />
           <Metric label="Latency" value="12ms" sub="Orchestration layer" alert />
-          <Metric label="Modules" value="04" sub="Core systems active" />
+          <Metric label="Modules" value={OS_MODULE_COUNT_LABEL} sub={OS_TELEMETRY_SUB} />
           <Metric label="Coverage" value="360°" sub="Lifecycle visibility" />
         </ul>
 
@@ -43,30 +42,45 @@ export default function CockpitDashboard() {
 
         <section className="space-y-1.5">
           <p className="text-[10px] uppercase tracking-widest text-institutional-silver/50">
-            Active Modules
+            System Modules
           </p>
-          {modules.map((m) => (
-            <div
-              key={m.id}
-              className="flex items-center justify-between cockpit-inset px-3 py-2"
-            >
-              <span className="flex items-center gap-3">
-                <span className="text-velocity-teal/60">{m.id}</span>
-                <span className="text-institutional-silver">{m.name}</span>
-              </span>
-              <span className="flex items-center gap-3">
-                <span className="hidden h-1 w-16 overflow-hidden bg-deep-space sm:inline-block">
-                  <span
-                    className="block h-full bg-velocity-teal"
-                    style={{ width: `${m.load}%` }}
-                  />
-                </span>
-                <span className={m.status === "PILOT" ? "text-amber-400" : m.status === "IN DEV" ? "text-sky-400" : "text-institutional-silver/60"}>
-                  {m.status}
-                </span>
-              </span>
-            </div>
-          ))}
+          {osModules.map((m) => {
+            const pilotChild = m.subservices.find((s) => s.status === "Pilot");
+            const rowStatus = m.status.toUpperCase();
+            return (
+              <div key={m.code} className="space-y-1">
+                <div className="flex items-center justify-between cockpit-inset px-3 py-2">
+                  <span className="flex min-w-0 items-center gap-3">
+                    <span className="shrink-0 text-velocity-teal/60">{m.code}</span>
+                    <span className="truncate text-institutional-silver">{m.shortName}</span>
+                  </span>
+                  <span className="flex shrink-0 items-center gap-3">
+                    <span className="hidden h-1 w-16 overflow-hidden bg-deep-space sm:inline-block">
+                      <span
+                        className="block h-full bg-velocity-teal"
+                        style={{ width: `${m.load}%` }}
+                      />
+                    </span>
+                    <span
+                      className={
+                        rowStatus === "PILOT"
+                          ? "text-amber-400"
+                          : "text-institutional-silver/60"
+                      }
+                    >
+                      {rowStatus}
+                    </span>
+                  </span>
+                </div>
+                {pilotChild && (
+                  <div className="flex items-center justify-between px-3 py-1 pl-8 text-[10px]">
+                    <span className="text-institutional-silver/70">{pilotChild.name}</span>
+                    <span className="text-amber-400">PILOT</span>
+                  </div>
+                )}
+              </div>
+            );
+          })}
         </section>
 
         <footer className="flex items-center justify-between border-t border-velocity-teal/10 pt-3 text-[10px] text-institutional-silver/40">

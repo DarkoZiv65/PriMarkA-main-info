@@ -1,40 +1,8 @@
 import { Link } from "react-router-dom";
 import Hero from "../components/Hero";
-import FeatureCard from "../components/FeatureCard";
 import SectionHeading from "../components/SectionHeading";
 import Panel from "../components/Panel";
-import { IconChart, IconCpu, IconEye, IconGlobe } from "../components/icons";
-
-const capabilities = [
-  {
-    icon: <IconEye />,
-    title: "Unified Lifecycle Visibility",
-    description:
-      "360° oversight across onboarding, origination, settlement, monitoring, and reporting — one command layer for every participant in private capital.",
-    status: "Planned" as const,
-  },
-  {
-    icon: <IconGlobe />,
-    title: "Cross-Party Orchestration",
-    description:
-      "Connect asset managers, asset owners, asset servicers, and asset consumers/borrowers on a single intelligent infrastructure — eliminating siloed systems and manual handoffs.",
-    status: "Planned" as const,
-  },
-  {
-    icon: <IconCpu />,
-    title: "Agentic Intelligence Layer",
-    description:
-      "Purpose-built AI orchestration that automates workflows, converts natural-language instructions into execution, and scales institutional operations.",
-    status: "In Development" as const,
-  },
-  {
-    icon: <IconChart />,
-    title: "Real-Time Portfolio Intelligence",
-    description:
-      "Interactive dashboards and deep analytical insights delivering accurate, comprehensive performance data across the entire investment footprint.",
-    status: "Planned" as const,
-  },
-];
+import { osModules } from "../data/osModules";
 
 export default function HomePage() {
   return (
@@ -90,13 +58,56 @@ export default function HomePage() {
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
           <SectionHeading
             centered
-            eyebrow="SYS::CAPABILITIES"
-            title="Built for the private capital lifecycle"
-            subtitle="Systematic infrastructure that connects every institutional participant with clarity and conviction."
+            eyebrow="SYS::MODULES"
+            title="Five top-level OS modules"
+            subtitle="PCF, PCM, PCS, PCI, and PCHub — with PriXA markets and PriMarT services under the capital stack."
           />
-          <div className="mt-16 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {capabilities.map((f, i) => (
-              <FeatureCard key={f.title} {...f} index={i} alert={i === 0} />
+          <div className="mt-16 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {osModules.map((m) => (
+              <Panel key={m.code} label={`${m.code}::MODULE`} bodyClassName="p-6">
+                <div className="flex items-start justify-between gap-3">
+                  <p className="font-mono text-xs uppercase tracking-wider text-velocity-teal">
+                    {m.code}
+                  </p>
+                  <p
+                    className={`font-mono text-[10px] uppercase tracking-wider ${
+                      m.status === "Pilot"
+                        ? "text-amber-400"
+                        : "text-institutional-silver/60"
+                    }`}
+                  >
+                    {m.status}
+                  </p>
+                </div>
+                <h3 className="mt-2 font-display text-base font-semibold text-white">
+                  {m.title}
+                </h3>
+                <p className="cockpit-body mt-3 text-sm">{m.subtitle}</p>
+                {m.subservices.length > 0 && (
+                  <ul className="mt-4 space-y-2 border-t border-velocity-teal/10 pt-4">
+                    {m.subservices.map((s) => (
+                      <li
+                        key={s.name}
+                        className="flex items-start justify-between gap-3 text-sm"
+                      >
+                        <span className="cockpit-body flex items-start gap-2">
+                          <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-velocity-teal/60" />
+                          {s.name}
+                        </span>
+                        <span
+                          className={`shrink-0 font-mono text-[10px] uppercase tracking-wider ${
+                            s.status === "Pilot"
+                              ? "text-amber-400"
+                              : "text-institutional-silver/50"
+                          }`}
+                        >
+                          {s.status}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </Panel>
             ))}
           </div>
         </div>
